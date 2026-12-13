@@ -580,23 +580,13 @@
 
         .link-more:hover { color: #003D6B; }
 
-        .explicacion-5w2h button {
-            background: transparent;
-            border: 0;
-            color: var(--focus-color);
-            cursor: pointer;
-            font: inherit;
-            text-decoration: underline;
+        .explicacion-5w2h {
+            margin: 0.75rem 0;
         }
 
-        .explicacion-5w2h button:focus-visible {
-            outline: 3px solid var(--focus-color);
-            outline-offset: 3px;
-        }
-
-        .explicacion-5w2h p {
-            margin-top: 0.5rem;
-            line-height: 1.5;
+        .explicacion-5w2h .video-transcript-content {
+            max-height: none;
+            overflow: visible;
         }
 
         /* Modales */
@@ -1575,10 +1565,10 @@
             <div class="ai-placeholder">
                 <div style="flex: 1; min-width: 250px;">
                     <strong>Generador de preguntas iniciales</strong>
-                    <div class="explicacion-5w2h" id="ayuda-5w2h">
-                        <button type="button" aria-expanded="false" aria-controls="texto-5w2h">5W2H: explicación</button>
-                        <p id="texto-5w2h" hidden>La técnica 5W2H es una herramienta de gestión y planificación basada en siete preguntas clave, cinco que empiezan con W y dos con H en inglés. Esta técnica ayuda al alumnado a analizar y comprender mejor cualquier tema de forma ordenada, favoreciendo la reflexión, la participación y el pensamiento crítico en el aula.</p>
-                    </div>
+                    <details class="video-transcript-accordion explicacion-5w2h" id="ayuda-5w2h">
+                        <summary class="video-transcript-summary">5W2H: explicación</summary>
+                        <div class="video-transcript-content">La técnica 5W2H es una herramienta de gestión y planificación basada en siete preguntas clave, cinco que empiezan con W y dos con H en inglés. Esta técnica ayuda al alumnado a analizar y comprender mejor cualquier tema de forma ordenada, favoreciendo la reflexión, la participación y el pensamiento crítico en el aula.</div>
+                    </details>
                     <p id="desc-ai-disparador">Inicia la clase conectando con los intereses del alumnado.</p>
                     <p class="ai-instruction">Accede con la cuenta oficial @educastillalamancha.es. El botón del agente abre el chat e intenta copiar el contexto; «Copiar contexto» lo copia sin abrirlo. En Copilot, pega el texto con Ctrl+V y pulsa «Enviar».</p>
                 </div>
@@ -2034,29 +2024,24 @@
 
 <script>
     const ayuda5w2h = document.getElementById('ayuda-5w2h');
-    const boton5w2h = ayuda5w2h.querySelector('button');
-    const texto5w2h = document.getElementById('texto-5w2h');
+    const boton5w2h = ayuda5w2h.querySelector('summary');
     let ayuda5w2hFijada = false;
 
-    function mostrarAyuda5w2h(mostrar) {
-        texto5w2h.hidden = !mostrar;
-        boton5w2h.setAttribute('aria-expanded', String(mostrar));
-    }
-
     ayuda5w2h.addEventListener('pointerenter', event => {
-        if (event.pointerType === 'mouse') mostrarAyuda5w2h(true);
+        if (event.pointerType === 'mouse') ayuda5w2h.open = true;
     });
     ayuda5w2h.addEventListener('pointerleave', event => {
-        if (event.pointerType === 'mouse' && !ayuda5w2hFijada) mostrarAyuda5w2h(false);
+        if (event.pointerType === 'mouse' && !ayuda5w2hFijada) ayuda5w2h.open = false;
     });
-    boton5w2h.addEventListener('click', () => {
+    boton5w2h.addEventListener('click', event => {
+        event.preventDefault();
         ayuda5w2hFijada = !ayuda5w2hFijada;
-        mostrarAyuda5w2h(ayuda5w2hFijada);
+        ayuda5w2h.open = ayuda5w2hFijada;
     });
     document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && !texto5w2h.hidden) {
+        if (event.key === 'Escape' && ayuda5w2h.open) {
             ayuda5w2hFijada = false;
-            mostrarAyuda5w2h(false);
+            ayuda5w2h.open = false;
         }
     });
 
