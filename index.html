@@ -73,7 +73,6 @@
             align-items: center; 
         }
 
-        /* Cabecera blanca para integrar el logotipo */
         .header { 
             background: #FFFFFF; 
             padding: 0.5rem 1.5rem; 
@@ -86,18 +85,8 @@
             min-height: 70px;
         }
         
-        .header-logo-container {
-            display: flex;
-            justify-content: flex-start;
-            align-items: center;
-        }
-
-        .header-logo {
-            height: 48px;
-            width: auto;
-        }
-
         .header-title-container {
+            grid-column: 2;
             display: flex;
             justify-content: center;
             text-align: center;
@@ -475,9 +464,6 @@
                 padding: 0.5rem;
                 gap: 5px;
             }
-            .header-logo {
-                height: 36px; 
-            }
             .fullscreen-wrapper {
                 max-width: 100px;
             }
@@ -586,6 +572,25 @@
         }
 
         .link-more:hover { color: #003D6B; }
+
+        .explicacion-5w2h button {
+            background: transparent;
+            border: 0;
+            color: var(--focus-color);
+            cursor: pointer;
+            font: inherit;
+            text-decoration: underline;
+        }
+
+        .explicacion-5w2h button:focus-visible {
+            outline: 3px solid var(--focus-color);
+            outline-offset: 3px;
+        }
+
+        .explicacion-5w2h p {
+            margin-top: 0.5rem;
+            line-height: 1.5;
+        }
 
         /* Modales */
         .modal-overlay {
@@ -780,11 +785,6 @@
             align-items: flex-start;
         }
         
-        #pdf-template .pdf-header img {
-            max-width: 250px;
-            margin-bottom: 15px;
-        }
-
         #pdf-template .pdf-header h1 {
             color: #3C5AD9;
             font-size: 24px;
@@ -885,20 +885,6 @@
             box-sizing: border-box;
         }
 
-        .access-logos {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .access-logo {
-            height: 48px;
-            max-width: 180px;
-            object-fit: contain;
-        }
-
         .access-title {
             font-size: 22px;
             color: var(--primary-color);
@@ -988,6 +974,7 @@
         }
 
         .header-actions {
+            grid-column: 3;
             display: flex;
             align-items: center;
             justify-content: flex-end;
@@ -1245,13 +1232,10 @@
 
 <!-- BARRERA DE ACCESO CON CONTRASEÑA -->
 <div id="access-gate" class="access-gate-container" style="display: none;">
-    <div class="access-card"><p style="font-size: 0.8rem; color: #555; text-align: center;">Autoría: Lola Bonillo, Antonio Miñán y Lucía Serrano.</p>
-        <div class="access-logos">
-            
-            
-        </div>
+    <div class="access-card">
         <h1 class="access-title">Diseño de Actividades Multinivel</h1>
         <p class="access-subtitle">Modelo de Enriquecimiento para Toda la Escuela (SEM) · DUA</p>
+        <p style="font-size: 0.8rem; color: #555; margin-bottom: 1rem;">Autoría: Lola Bonillo, Antonio Miñán y Lucía Serrano.</p>
         
         <div class="access-info-box">
             <p style="margin: 0 0 0.5rem 0;"><strong>Acceso a la herramienta de asesoramiento docente</strong></p>
@@ -1274,10 +1258,6 @@
 
 <div class="container">
     <div class="header">
-        <div class="header-logo-container">
-            
-            
-        </div>
         <div class="header-title-container">
             <h1>DISEÑO DE ACTIVIDADES MULTINIVEL</h1>
         </div>
@@ -1301,6 +1281,7 @@
         <div class="step active" id="step-1">
             <div class="intro-container">
                 <h2 class="intro-title">Bienvenido al asistente multinivel</h2>
+                <p style="font-size: 0.85rem; color: #555; margin-bottom: 1rem;">Autoría: Lola Bonillo, Antonio Miñán y Lucía Serrano.</p>
                 <div class="intro-box">
                     <p><strong>¿Qué es y para qué sirve?</strong><br>
                     Un planificador interactivo pensado para facilitar el diseño de situaciones de aprendizaje multinivel. Se apoya en dos pilares: el modelo de enseñanza multinivel de Jean Collicott y las investigaciones de John Hattie sobre los factores que más impactan en el rendimiento académico. No es una plantilla más: traduce evidencia científica en decisiones concretas de aula.</p>
@@ -1583,7 +1564,11 @@
 
             <div class="ai-placeholder">
                 <div style="flex: 1; min-width: 250px;">
-                    <strong>Generador de preguntas iniciales</strong> <details style="display: inline-block; position: relative;"><summary style="cursor: pointer;" title="La técnica 5W2H es una herramienta de gestión y planificación basada en siete preguntas clave (cinco que empiezan con W y dos con H en inglés). Esta técnica ayuda al alumnado a analizar y comprender mejor cualquier tema de forma ordenada, favoreciendo la reflexión, la participación y el pensamiento crítico en el aula.">5W2H: explicación</summary><span>La técnica 5W2H es una herramienta de gestión y planificación basada en siete preguntas clave (cinco que empiezan con W y dos con H en inglés). Esta técnica ayuda al alumnado a analizar y comprender mejor cualquier tema de forma ordenada, favoreciendo la reflexión, la participación y el pensamiento crítico en el aula.</span></details>
+                    <strong>Generador de preguntas iniciales</strong>
+                    <div class="explicacion-5w2h" id="ayuda-5w2h">
+                        <button type="button" aria-expanded="false" aria-controls="texto-5w2h">5W2H: explicación</button>
+                        <p id="texto-5w2h" hidden>La técnica 5W2H es una herramienta de gestión y planificación basada en siete preguntas clave, cinco que empiezan con W y dos con H en inglés. Esta técnica ayuda al alumnado a analizar y comprender mejor cualquier tema de forma ordenada, favoreciendo la reflexión, la participación y el pensamiento crítico en el aula.</p>
+                    </div>
                     <p id="desc-ai-disparador">Inicia la clase conectando con los intereses del alumnado.</p>
                     <p class="ai-instruction">Accede con la cuenta oficial @educastillalamancha.es. El botón del agente abre el chat e intenta copiar el contexto; «Copiar contexto» lo copia sin abrirlo. En Copilot, pega el texto con Ctrl+V y pulsa «Enviar».</p>
                 </div>
@@ -1917,7 +1902,8 @@
                     
                     <p style="margin-top: 1rem; font-weight: bold; color: var(--text-color);">Referencias científicas y pedagógicas principales:</p>
                     <ul style="margin-top: 0.5rem; margin-bottom: 1rem; padding-left: 1.2rem; font-size: 13px; line-height: 1.6;">
-                        <li><strong>Bánfalvi, Paulina.</strong> Formaciones del Centro Regional de Formación del Profesorado de Castilla-La Mancha.</li><li><strong>Collicott, J. (1991).</strong> Implementing multi-level instruction. En M. Porter y D. Richler (Eds.), <em>Changing Canadian schools: Perspectives on disability and inclusion</em> (pp. 191-212). The Roeher Institute.</li>
+                        <li><strong>Bánfalvi, Paulina.</strong> Formaciones del Centro Regional de Formación del Profesorado de Castilla-La Mancha.</li>
+                        <li><strong>Collicott, J. (1991).</strong> Implementing multi-level instruction. En M. Porter y D. Richler (Eds.), <em>Changing Canadian schools: Perspectives on disability and inclusion</em> (pp. 191-212). The Roeher Institute.</li>
                         <li><strong>Renzulli, J. S., y Reis, S. M. (2016).</strong> <em>The Schoolwide Enrichment Model: A how-to guide for talent development</em> (3.ª ed.). Prufrock Press.</li>
                         <li><strong>Wiggins, G., y McTighe, J. (2005).</strong> <em>Understanding by design</em> (2.ª ed.). ASCD.</li>
                         <li><strong>McTighe, J., y Wiggins, G. (2013).</strong> <em>Essential questions: Opening doors to student understanding</em>. ASCD.</li>
@@ -1939,12 +1925,13 @@
                         <li>Decreto 83/2022 (Currículo de Bachillerato en Castilla-La Mancha).</li>
                     </ul>
 
-                    <p style="margin-top: 1rem; font-weight: bold; color: var(--text-color);">Autoría colegiada y desarrollo:</p><ul><li>Lucía Serrano: elaboración y despliegue de la aplicación y de los agentes.</li><li>Lola Bonillo: experta en altas capacidades; idea inicial, estructura, revisión y asesoría científica.</li><li>Antonio Miñán: creación de la estructura curricular y de los vídeos explicativos.</li></ul><p>Las aportaciones originales de este proyecto, incluido su código, se distribuyen bajo <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>. Esta licencia no afecta a los derechos de terceros ni al contenido introducido por docentes; se aplica a los documentos generados solo en la medida en que incorporen dichas aportaciones originales.</p>
-                    <ul style="list-style-type: none; margin-top: 0.4rem; margin-bottom: 0; padding-left: 0; font-size: 14px; line-height: 1.6;">
-                        <li><strong>Lucía Serrano</strong> (DTDR) — <a href="mailto:lucia.serrano@jccm.es" style="color: var(--primary-color); text-decoration: none;">lucia.serrano@jccm.es</a></li>
-                        <li><strong>Antonio Miñán</strong> (DTDR) — <a href="mailto:antonio.minan@jccm.es" style="color: var(--primary-color); text-decoration: none;">antonio.minan@jccm.es</a></li>
-                        <li><strong>Lola Bonillo</strong> (ATD Altas Capacidades) — <a href="mailto:mbonillo@jccm.es" style="color: var(--primary-color); text-decoration: none;">mbonillo@jccm.es</a></li>
+                    <p style="margin-top: 1rem; font-weight: bold; color: var(--text-color);">Autoría colegiada y desarrollo:</p>
+                    <ul style="list-style-type: none; margin-top: 0.4rem; margin-bottom: 1rem; padding-left: 0; font-size: 14px; line-height: 1.6;">
+                        <li><strong>Lola Bonillo</strong> (ATD Altas Capacidades): experta en altas capacidades; idea inicial, estructura, revisión y asesoría científica. <a href="mailto:mbonillo@jccm.es">Contacto</a></li>
+                        <li><strong>Antonio Miñán</strong> (DTDR): creación de la estructura curricular y de los vídeos explicativos. <a href="mailto:antonio.minan@jccm.es">Contacto</a></li>
+                        <li><strong>Lucía Serrano</strong> (DTDR): elaboración y despliegue de la aplicación y de los agentes. <a href="mailto:lucia.serrano@jccm.es">Contacto</a></li>
                     </ul>
+                    <p>Las aportaciones originales de este proyecto, incluido su código, se distribuyen bajo <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>. Esta licencia no afecta a los derechos de terceros ni al contenido introducido por docentes; se aplica a los documentos generados solo en la medida en que incorporen dichas aportaciones originales.</p>
                 </div>
             </div>
         </div>
@@ -1971,13 +1958,9 @@
     </div>
 </div>
 
-<!-- PLANTILLA OCULTA ÚNICAMENTE PARA EL GENERADOR DE WORD/PDF -->
+<!-- PLANTILLA OCULTA PARA EL DOCUMENTO WORD Y LOS CRÉDITOS DEL PDF -->
 <div id="pdf-template">
     <div class="pdf-header">
-        <div style="margin-bottom: 15px;">
-            <img src="LOGO_JCCM.png" alt="Logo Junta de Comunidades de Castilla-La Mancha" crossorigin="anonymous" style="margin-right: 15px; display: inline-block; vertical-align: middle;">
-            <img src="LogoAltasCapacidades.png" alt="Logo Educación Castilla-La Mancha" crossorigin="anonymous" style="display: inline-block; vertical-align: middle;">
-        </div>
         <h1>Planificación de actividad multinivel</h1>
         <p><strong>Modelo de Enriquecimiento para toda la Escuela (SEM)</strong></p>
     </div>
@@ -2028,12 +2011,45 @@
     </div>
     
     <div style="text-align: center; margin-top: 40px; font-size: 12px; color: #555555; border-top: 1px solid #767676; padding-top: 10px;">
-        <p style="margin: 0 0 4px;"><strong>Autoría colegiada:</strong> Lucía Serrano: elaboración y despliegue de la aplicación y de los agentes; Lola Bonillo: experta en altas capacidades, idea inicial, estructura, revisión y asesoría científica; Antonio Miñán: creación de la estructura curricular y vídeos explicativos.</p><p style="margin: 0 0 4px;">Las aportaciones originales del proyecto incorporadas en este documento están sujetas a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>. Esta licencia no afecta a los derechos de terceros ni al contenido introducido por docentes.</p>
+        <p style="margin: 0 0 4px;"><strong>Autoría colegiada:</strong></p>
+        <div id="autoria-documento">
+            <p style="margin: 0 0 4px;">Lola Bonillo: experta en altas capacidades; idea inicial, estructura, revisión y asesoría científica.</p>
+            <p style="margin: 0 0 4px;">Antonio Miñán: creación de la estructura curricular y de los vídeos explicativos.</p>
+            <p style="margin: 0 0 4px;">Lucía Serrano: elaboración y despliegue de la aplicación y de los agentes.</p>
+        </div>
+        <p id="licencia-documento" style="margin: 0 0 4px;">Las aportaciones originales del proyecto incorporadas en este documento están sujetas a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>. Esta licencia no afecta a los derechos de terceros ni al contenido introducido por docentes.</p>
         <p style="margin: 0;">Documento generado automáticamente por el asistente multinivel.</p>
     </div>
 </div>
 
 <script>
+    const ayuda5w2h = document.getElementById('ayuda-5w2h');
+    const boton5w2h = ayuda5w2h.querySelector('button');
+    const texto5w2h = document.getElementById('texto-5w2h');
+    let ayuda5w2hFijada = false;
+
+    function mostrarAyuda5w2h(mostrar) {
+        texto5w2h.hidden = !mostrar;
+        boton5w2h.setAttribute('aria-expanded', String(mostrar));
+    }
+
+    ayuda5w2h.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') mostrarAyuda5w2h(true);
+    });
+    ayuda5w2h.addEventListener('pointerleave', event => {
+        if (event.pointerType === 'mouse' && !ayuda5w2hFijada) mostrarAyuda5w2h(false);
+    });
+    boton5w2h.addEventListener('click', () => {
+        ayuda5w2hFijada = !ayuda5w2hFijada;
+        mostrarAyuda5w2h(ayuda5w2hFijada);
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !texto5w2h.hidden) {
+            ayuda5w2hFijada = false;
+            mostrarAyuda5w2h(false);
+        }
+    });
+
     // --- DATOS: MATERIAS Y ETAPAS ---
     const materiasInfantil = [
         "Crecimiento en Armonía", 
@@ -4283,39 +4299,7 @@
         btnFinal.textContent = 'Generando...';
         btnFinal.disabled = true;
 
-        // 1. Conseguir el logotipo en base64 para poder inyectarlo en el documento vectorial
-        const imgs = document.querySelectorAll('.header-logo');
-        let logosPDF = [];
-        imgs.forEach(img => {
-            if (img && img.complete) {
-                try {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = img.naturalWidth;
-                    canvas.height = img.naturalHeight;
-                    const ctx = canvas.getContext('2d');
-                    
-                    // Rellenar de blanco para evitar el fondo negro en PNGs transparentes
-                    ctx.fillStyle = "#FFFFFF";
-                    ctx.fillRect(0, 0, canvas.width, canvas.height);
-                    
-                    ctx.drawImage(img, 0, 0);
-                    // Guardamos la imagen y calculamos un ancho proporcional basado en un alto fijo de 40
-                    const altoDeseado = 40;
-                    const proporcion = img.naturalWidth / img.naturalHeight;
-                    const anchoDeseado = Math.round(altoDeseado * proporcion);
-                    
-                    logosPDF.push({
-                        image: canvas.toDataURL('image/jpeg'),
-                        width: anchoDeseado,
-                        margin: [0, 0, 15, 0]
-                    });
-                } catch (e) {
-                    console.error("No se pudo procesar un logo para el PDF", e);
-                }
-            }
-        });
-
-        // 2. Extraer todos los valores de las cajas que ha introducido el profesor
+        // Extraer todos los valores de las cajas que ha introducido el profesor
         const etapaSel = document.getElementById('sel-etapa');
         const modalidadSel = document.getElementById('sel-modalidad');
         let etapaTexto = etapaSel.options[etapaSel.selectedIndex]?.text || 'No definida';
@@ -4403,7 +4387,7 @@
             rubricaContent.push({ text: rubricaEl.textContent.trim(), style: 'normalText', margin: [0, 5, 0, 15] });
         }
 
-        // 3. Escribir el documento vectorial directamente desde cero
+        // Escribir el documento vectorial directamente desde cero
         const cabeceraAzul = (texto) => {
             return [
                 { text: texto, style: 'sectionTitle' },
@@ -4411,16 +4395,18 @@
             ];
         };
 
+        const autoriaDocumento = Array.from(document.querySelectorAll('#autoria-documento p'), p => p.textContent);
+        const licenciaDocumento = document.getElementById('licencia-documento');
+        const textoLicencia = Array.from(licenciaDocumento.childNodes, nodo =>
+            nodo.nodeType === Node.ELEMENT_NODE && nodo.tagName === 'A'
+                ? { text: nodo.textContent, link: nodo.href, color: '#005C9E', decoration: 'underline' }
+                : { text: nodo.textContent }
+        );
+
         const definicionDoc = {
             pageSize: 'A4',
             pageMargins: [40, 40, 40, 40],
             content: [
-                ...(logosPDF.length > 0 ? [{
-                    columns: logosPDF,
-                    margin: [0, 0, 0, 10],
-                    // Alineación vertical al centro para que queden alineados si son de diferente tamaño
-                    columnGap: 10 
-                }] : []),
                 { text: 'Planificación de actividad multinivel', style: 'header' },
                 { text: 'Modelo de Enriquecimiento para toda la Escuela (SEM)', style: 'subheader' },
                 { canvas: [{ type: 'line', x1: 0, y1: 0, x2: 515, y2: 0, lineWidth: 2, lineColor: '#3C5AD9' }], margin: [0, 0, 0, 20] },
@@ -4477,7 +4463,9 @@
                 ] : []),
 
                 { canvas: [{ type: 'line', x1: 0, y1: 0, x2: 515, y2: 0, lineWidth: 1, lineColor: '#767676' }], margin: [0, 30, 0, 10] },
-                { text: 'Autoría colegiada: Lucía Serrano, Antonio Miñán y Lola Bonillo.', fontSize: 10, color: '#555555', alignment: 'center', margin: [0, 0, 0, 4] },
+                { text: 'Autoría colegiada:', bold: true, fontSize: 10, color: '#555555', alignment: 'center', margin: [0, 0, 0, 4] },
+                ...autoriaDocumento.map(texto => ({ text: texto, fontSize: 10, color: '#555555', alignment: 'center', margin: [0, 0, 0, 4] })),
+                { text: textoLicencia, fontSize: 10, color: '#555555', alignment: 'center', margin: [0, 0, 0, 4] },
                 { text: 'Documento generado automáticamente por el asistente multinivel.', fontSize: 10, color: '#555555', alignment: 'center' }
             ],
             styles: {
