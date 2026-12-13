@@ -212,6 +212,13 @@
             border: none;
         }
 
+        .autoria-portada {
+            margin-top: 1.5rem;
+            color: #555;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
         .intro-box {
             background-color: #F9F9F9;
             border-left: 4px solid var(--primary-color);
@@ -865,11 +872,12 @@
             height: 100%;
             background: var(--bg-color);
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: center;
             z-index: 9999;
             padding: 1.5rem;
             box-sizing: border-box;
+            overflow-y: auto;
         }
 
         .access-card {
@@ -883,6 +891,8 @@
             padding: 2.5rem 2rem;
             text-align: center;
             box-sizing: border-box;
+            margin: auto 0;
+            flex-shrink: 0;
         }
 
         .access-title {
@@ -1235,7 +1245,6 @@
     <div class="access-card">
         <h1 class="access-title">Diseño de Actividades Multinivel</h1>
         <p class="access-subtitle">Modelo de Enriquecimiento para Toda la Escuela (SEM) · DUA</p>
-        <p style="font-size: 0.8rem; color: #555; margin-bottom: 1rem;">Autoría: Lola Bonillo, Antonio Miñán y Lucía Serrano.</p>
         
         <div class="access-info-box">
             <p style="margin: 0 0 0.5rem 0;"><strong>Acceso a la herramienta de asesoramiento docente</strong></p>
@@ -1253,6 +1262,7 @@
             <div id="access-error" class="access-error-msg" role="alert" style="display: none;"></div>
             <button type="submit" class="btn-start" style="width: 100%; margin-top: 1rem; padding: 0.8rem 1.5rem;">Acceder al asistente</button>
         </form>
+        <footer class="autoria-portada">Autoría: Lola Bonillo Sierra, Antonio Miñán Ortega y Lucía Serrano Palomo.</footer>
     </div>
 </div>
 
@@ -1281,7 +1291,6 @@
         <div class="step active" id="step-1">
             <div class="intro-container">
                 <h2 class="intro-title">Bienvenido al asistente multinivel</h2>
-                <p style="font-size: 0.85rem; color: #555; margin-bottom: 1rem;">Autoría: Lola Bonillo, Antonio Miñán y Lucía Serrano.</p>
                 <div class="intro-box">
                     <p><strong>¿Qué es y para qué sirve?</strong><br>
                     Un planificador interactivo pensado para facilitar el diseño de situaciones de aprendizaje multinivel. Se apoya en dos pilares: el modelo de enseñanza multinivel de Jean Collicott y las investigaciones de John Hattie sobre los factores que más impactan en el rendimiento académico. No es una plantilla más: traduce evidencia científica en decisiones concretas de aula.</p>
@@ -1343,6 +1352,7 @@
                 </div>
 
                 <button class="btn-start" onclick="cambiarPaso(1)">Iniciar asistente</button>
+                <footer class="autoria-portada">Autoría: Lola Bonillo Sierra, Antonio Miñán Ortega y Lucía Serrano Palomo.</footer>
             </div>
         </div>
 
@@ -1927,9 +1937,9 @@
 
                     <p style="margin-top: 1rem; font-weight: bold; color: var(--text-color);">Autoría colegiada y desarrollo:</p>
                     <ul style="list-style-type: none; margin-top: 0.4rem; margin-bottom: 1rem; padding-left: 0; font-size: 14px; line-height: 1.6;">
-                        <li><strong>Lola Bonillo</strong> (ATD Altas Capacidades): experta en altas capacidades; idea inicial, estructura, revisión y asesoría científica. <a href="mailto:mbonillo@jccm.es">Contacto</a></li>
-                        <li><strong>Antonio Miñán</strong> (DTDR): creación de la estructura curricular y de los vídeos explicativos. <a href="mailto:antonio.minan@jccm.es">Contacto</a></li>
-                        <li><strong>Lucía Serrano</strong> (DTDR): elaboración y despliegue de la aplicación y de los agentes. <a href="mailto:lucia.serrano@jccm.es">Contacto</a></li>
+                        <li><strong>Lola Bonillo Sierra</strong> (ATD Altas Capacidades): experta en altas capacidades; idea inicial, estructura, revisión y asesoría científica. <a href="mailto:mbonillo@jccm.es">Contacto</a></li>
+                        <li><strong>Antonio Miñán Ortega</strong> (DTDR): creación de la estructura curricular y de los vídeos explicativos. <a href="mailto:antonio.minan@jccm.es">Contacto</a></li>
+                        <li><strong>Lucía Serrano Palomo</strong> (DTDR): elaboración y despliegue de la aplicación y de los agentes. <a href="mailto:lucia.serrano@jccm.es">Contacto</a></li>
                     </ul>
                     <p>Las aportaciones originales de este proyecto, incluido su código, se distribuyen bajo <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>. Esta licencia no afecta a los derechos de terceros ni al contenido introducido por docentes; se aplica a los documentos generados solo en la medida en que incorporen dichas aportaciones originales.</p>
                 </div>
@@ -2013,9 +2023,9 @@
     <div style="text-align: center; margin-top: 40px; font-size: 12px; color: #555555; border-top: 1px solid #767676; padding-top: 10px;">
         <p style="margin: 0 0 4px;"><strong>Autoría colegiada:</strong></p>
         <div id="autoria-documento">
-            <p style="margin: 0 0 4px;">Lola Bonillo: experta en altas capacidades; idea inicial, estructura, revisión y asesoría científica.</p>
-            <p style="margin: 0 0 4px;">Antonio Miñán: creación de la estructura curricular y de los vídeos explicativos.</p>
-            <p style="margin: 0 0 4px;">Lucía Serrano: elaboración y despliegue de la aplicación y de los agentes.</p>
+            <p style="margin: 0 0 4px;">Lola Bonillo Sierra: experta en altas capacidades; idea inicial, estructura, revisión y asesoría científica.</p>
+            <p style="margin: 0 0 4px;">Antonio Miñán Ortega: creación de la estructura curricular y de los vídeos explicativos.</p>
+            <p style="margin: 0 0 4px;">Lucía Serrano Palomo: elaboración y despliegue de la aplicación y de los agentes.</p>
         </div>
         <p id="licencia-documento" style="margin: 0 0 4px;">Las aportaciones originales del proyecto incorporadas en este documento están sujetas a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>. Esta licencia no afecta a los derechos de terceros ni al contenido introducido por docentes.</p>
         <p style="margin: 0;">Documento generado automáticamente por el asistente multinivel.</p>
