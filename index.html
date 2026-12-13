@@ -550,7 +550,8 @@
 
         .help-icon:hover { background: #333333; }
 
-        .help-content {
+        .help-content,
+        .explicacion-5w2h {
             display: none;
             background-color: #F9F9F9;
             border-left: 4px solid var(--primary-color);
@@ -580,13 +581,17 @@
 
         .link-more:hover { color: #003D6B; }
 
-        .explicacion-5w2h {
-            margin: 0.75rem 0;
+        .icono-5w2h {
+            border: 0;
+            padding: 0;
+            font-family: inherit;
+            vertical-align: middle;
         }
 
-        .explicacion-5w2h .video-transcript-content {
-            max-height: none;
-            overflow: visible;
+        .explicacion-5w2h:not([hidden]) {
+            display: block;
+            margin: 0.75rem 0;
+            line-height: 1.5;
         }
 
         /* Modales */
@@ -1564,11 +1569,11 @@
 
             <div class="ai-placeholder">
                 <div style="flex: 1; min-width: 250px;">
-                    <strong>Generador de preguntas iniciales</strong>
-                    <details class="video-transcript-accordion explicacion-5w2h" id="ayuda-5w2h">
-                        <summary class="video-transcript-summary">5W2H: explicación</summary>
-                        <div class="video-transcript-content">La técnica 5W2H es una herramienta de gestión y planificación basada en siete preguntas clave, cinco que empiezan con W y dos con H en inglés. Esta técnica ayuda al alumnado a analizar y comprender mejor cualquier tema de forma ordenada, favoreciendo la reflexión, la participación y el pensamiento crítico en el aula.</div>
-                    </details>
+                    <div id="ayuda-5w2h">
+                        <strong>Generador de preguntas iniciales (5W2H)</strong>
+                        <button type="button" class="help-icon icono-5w2h" aria-label="Explicación de la técnica 5W2H" aria-expanded="false" aria-controls="texto-5w2h">?</button>
+                        <div id="texto-5w2h" class="explicacion-5w2h" hidden>La técnica 5W2H es una herramienta de gestión y planificación basada en siete preguntas clave, cinco que empiezan con W y dos con H en inglés. Esta técnica ayuda al alumnado a analizar y comprender mejor cualquier tema de forma ordenada, favoreciendo la reflexión, la participación y el pensamiento crítico en el aula.</div>
+                    </div>
                     <p id="desc-ai-disparador">Inicia la clase conectando con los intereses del alumnado.</p>
                     <p class="ai-instruction">Accede con la cuenta oficial @educastillalamancha.es. El botón del agente abre el chat e intenta copiar el contexto; «Copiar contexto» lo copia sin abrirlo. En Copilot, pega el texto con Ctrl+V y pulsa «Enviar».</p>
                 </div>
@@ -2024,24 +2029,29 @@
 
 <script>
     const ayuda5w2h = document.getElementById('ayuda-5w2h');
-    const boton5w2h = ayuda5w2h.querySelector('summary');
+    const boton5w2h = ayuda5w2h.querySelector('button');
+    const texto5w2h = document.getElementById('texto-5w2h');
     let ayuda5w2hFijada = false;
 
-    ayuda5w2h.addEventListener('pointerenter', event => {
-        if (event.pointerType === 'mouse') ayuda5w2h.open = true;
+    function mostrarAyuda5w2h(mostrar) {
+        texto5w2h.hidden = !mostrar;
+        boton5w2h.setAttribute('aria-expanded', String(mostrar));
+    }
+
+    boton5w2h.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') mostrarAyuda5w2h(true);
     });
     ayuda5w2h.addEventListener('pointerleave', event => {
-        if (event.pointerType === 'mouse' && !ayuda5w2hFijada) ayuda5w2h.open = false;
+        if (event.pointerType === 'mouse' && !ayuda5w2hFijada) mostrarAyuda5w2h(false);
     });
-    boton5w2h.addEventListener('click', event => {
-        event.preventDefault();
+    boton5w2h.addEventListener('click', () => {
         ayuda5w2hFijada = !ayuda5w2hFijada;
-        ayuda5w2h.open = ayuda5w2hFijada;
+        mostrarAyuda5w2h(ayuda5w2hFijada);
     });
     document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && ayuda5w2h.open) {
+        if (event.key === 'Escape' && !texto5w2h.hidden) {
             ayuda5w2hFijada = false;
-            ayuda5w2h.open = false;
+            mostrarAyuda5w2h(false);
         }
     });
 
