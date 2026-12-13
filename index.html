@@ -2028,29 +2028,19 @@
 </div>
 
 <script>
-    const ayuda5w2h = document.getElementById('ayuda-5w2h');
-    const boton5w2h = ayuda5w2h.querySelector('button');
+    const boton5w2h = document.querySelector('#ayuda-5w2h button');
     const texto5w2h = document.getElementById('texto-5w2h');
-    let ayuda5w2hFijada = false;
 
     function mostrarAyuda5w2h(mostrar) {
         texto5w2h.hidden = !mostrar;
         boton5w2h.setAttribute('aria-expanded', String(mostrar));
     }
 
-    boton5w2h.addEventListener('pointerenter', event => {
-        if (event.pointerType === 'mouse') mostrarAyuda5w2h(true);
-    });
-    ayuda5w2h.addEventListener('pointerleave', event => {
-        if (event.pointerType === 'mouse' && !ayuda5w2hFijada) mostrarAyuda5w2h(false);
-    });
     boton5w2h.addEventListener('click', () => {
-        ayuda5w2hFijada = !ayuda5w2hFijada;
-        mostrarAyuda5w2h(ayuda5w2hFijada);
+        mostrarAyuda5w2h(texto5w2h.hidden);
     });
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && !texto5w2h.hidden) {
-            ayuda5w2hFijada = false;
             mostrarAyuda5w2h(false);
         }
     });
